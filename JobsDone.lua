@@ -38,12 +38,13 @@ function JD.Play(force)
   return (ns.Hub.PlayVoice(v.id, db.channel, 2)) -- "Job's done!" is under 2 seconds
 end
 
-local REASON = { UPDATED = 2, TURNED_IN = 3, ABANDONED = 4 }
+local announcementsReady = false
+local REASON = { ACCEPTED = 1, UPDATED = 2, TURNED_IN = 3, ABANDONED = 4 }
 
 function JD.OnQuestUpdate(questId, _, reason)
-  if not db or type(questId) ~= "number" then return end
+  if not db or not announcementsReady or type(questId) ~= "number" then return end
   if reason == REASON.TURNED_IN or reason == REASON.ABANDONED then announced[questId] = nil return end
-  if reason ~= REASON.UPDATED or announced[questId] then return end
+  if (reason ~= REASON.UPDATED and reason ~= REASON.ACCEPTED) or announced[questId] then return end
   if not C_QuestLog.IsComplete(questId) then return end
   announced[questId] = true
   local title = C_QuestLog.GetTitleForQuestID(questId) or ("quest " .. questId)
@@ -81,18 +82,23 @@ function JD.Hook()
   if type(api) ~= "table" or type(api.RegisterForQuestUpdates) ~= "function" then return false end
   local enums = api.Enums and api.Enums.QuestUpdateTriggerReason
   if type(enums) == "table" then
+    REASON.ACCEPTED = enums.QUEST_ACCEPTED or 1
     REASON.UPDATED, REASON.TURNED_IN, REASON.ABANDONED = enums.QUEST_UPDATED or 2, enums.QUEST_TURNED_IN or 3, enums.QUEST_ABANDONED or 4
   end
   local ok = pcall(api.RegisterForQuestUpdates, JD.OnQuestUpdate)
   hooked = ok
-  if ok and type(api.RegisterOnReady) == "function" then
-    -- quests already complete at login count as announced, so we don't shout about old work
-    pcall(api.RegisterOnReady, function()
+  if ok then
+    local function seedCompletedQuests()
       for i = 1, (C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetNumQuestLogEntries() or 0) do
         local info = C_QuestLog.GetInfo and C_QuestLog.GetInfo(i)
         if info and info.questID and not info.isHeader and C_QuestLog.IsComplete(info.questID) then announced[info.questID] = true end
       end
-    end)
+      announcementsReady = true
+    end
+    -- Questie can send updates during startup, before its initial scan is done.
+    if type(api.RegisterOnReady) ~= "function" or not pcall(api.RegisterOnReady, seedCompletedQuests) then
+      seedCompletedQuests()
+    end
   end
   return ok
 end
