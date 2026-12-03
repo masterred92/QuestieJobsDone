@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1
+- Keep quests already complete at login quiet and announce quests that are complete as soon as they are accepted.
+
 ## 1.1.0
 - Never plays over another of Kenny's voice addons or a BigWigs countdown.
 - The 'Job's done!' sound shared with Wipe & Win Lines appears only once in LibSharedMedia.
