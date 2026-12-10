@@ -1,6 +1,6 @@
 <p align="center"><img src="media/logo.png" alt="Questie: Job's Done logo" width="200"></p>
 
-# Questie: Job's Done (WoW: Forever) v1.1.1
+# Questie: Job's Done (WoW: Forever) v1.1.2
 
 [![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
 
