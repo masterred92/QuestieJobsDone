@@ -27,7 +27,7 @@ Finish the last kill or pick up the last item and the peon says **"Job's done!"*
 **Works with:** Questie (required). Never talks over BRBoss, Wipe & Win Lines or a Grunt Count countdown.
 
 ## Download
-- **CurseForge:** link coming as soon as the project is live. Author: [MasterRed92](https://www.curseforge.com/members/masterred92/projects).
+- **CurseForge:** https://www.curseforge.com/wow/addons/questie-jobs-done. Author: [MasterRed92](https://www.curseforge.com/members/masterred/projects).
 - **Wago Addons:** link coming as soon as the project is live.
 - **GitHub:** [Releases](https://github.com/masterred92/QuestieJobsDone/releases) · [Issues](https://github.com/masterred92/QuestieJobsDone/issues)
 - **More by Kenny:** [NeutralFlip](https://github.com/masterred92/NeutralFlip) · [GoldPerSpot](https://github.com/masterred92/GoldPerSpot) · [all WoW: Forever addons](https://github.com/masterred92/wow-forever-addons)
