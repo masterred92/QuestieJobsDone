@@ -28,7 +28,7 @@ Finish the last kill or pick up the last item and the peon says **"Job's done!"*
 
 ## Download
 - **CurseForge:** https://www.curseforge.com/wow/addons/questie-jobs-done. Author: [MasterRed92](https://www.curseforge.com/members/masterred/projects).
-- **Wago Addons:** link coming as soon as the project is live.
+- **Wago Addons:** https://addons.wago.io/addons/questie-jobs-done.
 - **GitHub:** [Releases](https://github.com/masterred92/QuestieJobsDone/releases) · [Issues](https://github.com/masterred92/QuestieJobsDone/issues)
 - **More by Kenny:** [NeutralFlip](https://github.com/masterred92/NeutralFlip) · [GoldPerSpot](https://github.com/masterred92/GoldPerSpot) · [all WoW: Forever addons](https://github.com/masterred92/wow-forever-addons)
 
@@ -49,7 +49,7 @@ Put the `QuestieJobsDone` folder in `World of Warcraft\_forever_\Interface\AddOn
 MIT. Written from scratch; no code copied from other addons. Free, no paid features. It doesn't automate gameplay: everything it does is a reaction you can see or something you typed.
 
 ## Development
-`tests/run.sh [path-to-wow-ui-source-forever]` runs `luac -p`, luacheck, the mock-client tests and (with a path) an API check against Blizzard's Forever UI source and the host addons' source. GitHub Actions runs the tests on every push. The release workflow is a manual dry run that builds the zip with [BigWigsMods/packager](https://github.com/BigWigsMods/packager); publishing is switched off until the Wago project ID is added (see the comments in `.github/workflows/release.yml`).
+`tests/run.sh [path-to-wow-ui-source-forever]` runs `luac -p`, luacheck, the mock-client tests and (with a path) an API check against Blizzard's Forever UI source and the host addons' source. GitHub Actions runs the tests on every push. The release workflow builds the zip with [BigWigsMods/packager](https://github.com/BigWigsMods/packager) when a `v*` tag is pushed (see the comments in `.github/workflows/release.yml`).
 
 ## More from MasterRed
 
