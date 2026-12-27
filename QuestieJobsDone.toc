@@ -1,8 +1,8 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Questie: Job's Done
 ## Notes: The peon's "Job's done!" when Questie sees a quest finished, plus an opt-in party line. Needs Questie.
 ## Author: Kenny
-## Version: 1.1.2
+## Version: 1.1.3
 ## SavedVariables: QuestieJobsDoneDB
 ## Dependencies: Questie
 ## X-Hosts: Questie
